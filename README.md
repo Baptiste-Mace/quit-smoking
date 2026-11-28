@@ -1,2 +1,49 @@
-# quit-smoking
-Free, ad-free, offline Android app to help you quit smoking — with a pet that grows as you stay smoke-free.
+# Quit smoking 🌱
+
+Application Android **gratuite, sans publicité et 100 % hors ligne** pour arrêter de fumer.
+Aucun compte, aucun pistage, aucune permission Internet : toutes les données restent sur le téléphone (DataStore).
+
+## Fonctionnalités
+
+- **Onboarding** : cigarettes fumées par jour, prix du paquet, cigarettes par paquet (20 par défaut), date et heure d'arrêt, choix et nom de ton compagnon.
+- **Accueil** : compteur en direct « Libre depuis X j X h X min », argent économisé, cigarettes évitées, temps de vie gagné, CO₂ et eau préservés.
+- **Compagnon** : 6 animaux au choix (chat, chien, panda, poisson, triton, poule) dessinés en vectoriel, qui grandissent en 6 stades : bébé, 1 semaine, 1 mois, 3 mois, 6 mois, 1 an — avec barre de progression vers le stade suivant.
+- **Bienfaits** : frise chronologique (20 min → 15 ans) avec étapes atteintes / à venir et progression.
+- **« J'ai craqué »** : remet le compteur à zéro (après confirmation).
+- **Réglages** : modification de toutes les informations, effacement des données.
+
+## Calculs et sources
+
+| Indicateur | Formule | Source |
+| --- | --- | --- |
+| Cigarettes évitées | jours écoulés × cigarettes/jour | — |
+| Argent économisé | cigarettes évitées × prix du paquet ÷ cigarettes/paquet | — |
+| Vie gagnée | ≈ 20 min par cigarette évitée | Jackson et al., *Addiction*, UCL 2024 |
+| CO₂ évité | ≈ 14 g CO₂e par cigarette | OMS, *Tobacco: poisoning our planet*, 2022 |
+| Eau préservée | ≈ 3,7 L par cigarette | OMS, *Tobacco: poisoning our planet*, 2022 |
+| Bienfaits | 20 min, 8 h, 24 h, 48 h, 72 h, 2 sem., 1 mois, 3 mois, 1 an, 5, 10, 15 ans | OMS, Tabac Info Service |
+
+Conventions : 1 mois = 30 jours, 1 an = 365 jours. Valeurs indicatives, elles ne remplacent pas un avis médical.
+Besoin d'aide ? **Tabac Info Service : 39 89**.
+
+## Stack
+
+Kotlin, Jetpack Compose (Material 3), DataStore Preferences. `minSdk 26`, `targetSdk 34`.
+
+## Compiler et tester
+
+Prérequis : JDK 17 et le SDK Android (ou Android Studio, qui fournit les deux).
+
+```bash
+# SDK : définir ANDROID_HOME ou créer local.properties avec sdk.dir=/chemin/vers/Android/sdk
+./gradlew testDebugUnitTest   # tests unitaires (calculs, stades, bienfaits)
+./gradlew assembleDebug       # APK : app/build/outputs/apk/debug/app-debug.apk
+./gradlew installDebug        # installation sur un appareil/émulateur connecté
+```
+
+Au premier lancement, `./gradlew` télécharge `gradle-wrapper.jar` (Gradle 8.9) et vérifie sa somme SHA-256 officielle.
+La CI GitHub Actions (`.github/workflows/android.yml`) lance tests, lint et build à chaque push et publie l'APK de debug.
+
+## Licence
+
+MIT — voir [LICENSE](LICENSE).

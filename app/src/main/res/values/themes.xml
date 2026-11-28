@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="ic_launcher_background">#43A047</color>
+
+    <style name="Theme.QuitSmoking" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#2E7D32</item>
+        <item name="android:navigationBarColor">#F1F8E9</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>
