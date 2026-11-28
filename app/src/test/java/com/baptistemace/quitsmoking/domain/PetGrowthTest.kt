@@ -60,10 +60,13 @@ class PetGrowthTest {
     }
 
     @Test
-    fun `stage names are specific for the cat and generic otherwise`() {
+    fun `stage names are specific for illustrated pets and generic otherwise`() {
         assertEquals("Enfumé", PetStageNames.of(PetType.CAT, PetStage.S01))
         assertEquals("Oreilles-feuilles", PetStageNames.of(PetType.CAT, PetStage.S06))
         assertEquals("Esprit ailé", PetStageNames.of(PetType.CAT, PetStage.S15))
+        assertEquals("Joyeux", PetStageNames.of(PetType.FISH, PetStage.S05))
+        assertEquals("Nageoires d’or", PetStageNames.of(PetType.FISH, PetStage.S06))
+        assertEquals("Dragon céleste", PetStageNames.of(PetType.FISH, PetStage.S15))
         assertEquals("Bébé", PetStageNames.of(PetType.DOG, PetStage.S01))
         PetType.entries.forEach { pet ->
             assertEquals(15, PetStage.entries.map { PetStageNames.of(pet, it) }.distinct().size)

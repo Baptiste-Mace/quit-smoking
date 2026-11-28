@@ -58,6 +58,10 @@ object PetStageNames {
             "Enfumé", "Réveil", "Couleurs", "Pousse", "Joueur", "Oreilles-feuilles", "Bondissant",
             "Fleuri", "Feuillu", "Lynx", "Crinière", "Écorce", "Gardien", "Sage", "Esprit ailé",
         ),
+        PetType.FISH to listOf(
+            "Enfumé", "Réveil", "Couleurs", "Pousse", "Joyeux", "Nageoires d’or", "Voile", "Lotus",
+            "Cascade", "Dragonnet", "Serpentin", "Perle", "Tourbillon", "Dragon des vagues", "Dragon céleste",
+        ),
     )
 
     fun of(pet: PetType, stage: PetStage): String = (BY_PET[pet] ?: GENERIC)[stage.ordinal]

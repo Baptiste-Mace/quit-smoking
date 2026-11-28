@@ -22,6 +22,13 @@ object PetImages {
             R.drawable.pet_cat_10, R.drawable.pet_cat_11, R.drawable.pet_cat_12,
             R.drawable.pet_cat_13, R.drawable.pet_cat_14, R.drawable.pet_cat_15,
         ),
+        PetType.FISH to listOf(
+            R.drawable.pet_fish_01, R.drawable.pet_fish_02, R.drawable.pet_fish_03,
+            R.drawable.pet_fish_04, R.drawable.pet_fish_05, R.drawable.pet_fish_06,
+            R.drawable.pet_fish_07, R.drawable.pet_fish_08, R.drawable.pet_fish_09,
+            R.drawable.pet_fish_10, R.drawable.pet_fish_11, R.drawable.pet_fish_12,
+            R.drawable.pet_fish_13, R.drawable.pet_fish_14, R.drawable.pet_fish_15,
+        ),
     )
 
     init {
