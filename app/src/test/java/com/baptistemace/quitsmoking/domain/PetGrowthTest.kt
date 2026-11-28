@@ -11,44 +11,63 @@ import org.junit.Test
 
 class PetGrowthTest {
     @Test
-    fun `stage thresholds`() {
-        assertEquals(PetStage.BABY, PetGrowth.stageFor(0))
-        assertEquals(PetStage.BABY, PetGrowth.stageFor(7 * MILLIS_PER_DAY - 1))
-        assertEquals(PetStage.ONE_WEEK, PetGrowth.stageFor(7 * MILLIS_PER_DAY))
-        assertEquals(PetStage.ONE_MONTH, PetGrowth.stageFor(30 * MILLIS_PER_DAY))
-        assertEquals(PetStage.THREE_MONTHS, PetGrowth.stageFor(90 * MILLIS_PER_DAY))
-        assertEquals(PetStage.SIX_MONTHS, PetGrowth.stageFor(180 * MILLIS_PER_DAY))
-        assertEquals(PetStage.ONE_YEAR, PetGrowth.stageFor(365 * MILLIS_PER_DAY))
-        assertEquals(PetStage.ONE_YEAR, PetGrowth.stageFor(5000 * MILLIS_PER_DAY))
+    fun `fifteen stage thresholds`() {
+        val expected = listOf(
+            0L, 24 * MILLIS_PER_HOUR, 72 * MILLIS_PER_HOUR, 7 * MILLIS_PER_DAY, 14 * MILLIS_PER_DAY,
+            30 * MILLIS_PER_DAY, 60 * MILLIS_PER_DAY, 90 * MILLIS_PER_DAY, 180 * MILLIS_PER_DAY,
+            270 * MILLIS_PER_DAY, 365 * MILLIS_PER_DAY, 730 * MILLIS_PER_DAY, 1825 * MILLIS_PER_DAY,
+            3650 * MILLIS_PER_DAY, 5475 * MILLIS_PER_DAY,
+        )
+        assertEquals(15, PetStage.COUNT)
+        PetStage.entries.forEachIndexed { i, stage ->
+            assertEquals(i + 1, stage.number)
+            assertEquals(expected[i], stage.thresholdMillis)
+            assertEquals(stage, PetGrowth.stageFor(expected[i]))
+            if (i > 0) assertEquals(PetStage.entries[i - 1], PetGrowth.stageFor(expected[i] - 1))
+        }
+        assertEquals(PetStage.S15, PetGrowth.stageFor(20 * 365 * MILLIS_PER_DAY))
     }
 
     @Test
     fun `progress towards next stage`() {
-        val p = PetGrowth.progress(3 * MILLIS_PER_DAY + 12 * MILLIS_PER_HOUR)
-        assertEquals(PetStage.BABY, p.stage)
-        assertEquals(PetStage.ONE_WEEK, p.next)
+        val p = PetGrowth.progress(12 * MILLIS_PER_HOUR)
+        assertEquals(PetStage.S01, p.stage)
+        assertEquals(PetStage.S02, p.next)
         assertEquals(0.5f, p.progress, 1e-6f)
-        assertEquals(3 * MILLIS_PER_DAY + 12 * MILLIS_PER_HOUR, p.remainingMillis)
+        assertEquals(12 * MILLIS_PER_HOUR, p.remainingMillis)
 
-        val q = PetGrowth.progress(60 * MILLIS_PER_DAY)
-        assertEquals(PetStage.ONE_MONTH, q.stage)
+        val q = PetGrowth.progress(22 * MILLIS_PER_DAY)
+        assertEquals(PetStage.S05, q.stage)
+        assertEquals(PetStage.S06, q.next)
         assertEquals(0.5f, q.progress, 1e-6f)
+        assertEquals(8 * MILLIS_PER_DAY, q.remainingMillis)
     }
 
     @Test
     fun `final stage is complete`() {
-        val p = PetGrowth.progress(400 * MILLIS_PER_DAY)
-        assertEquals(PetStage.ONE_YEAR, p.stage)
+        val p = PetGrowth.progress(16 * 365 * MILLIS_PER_DAY)
+        assertEquals(PetStage.S15, p.stage)
         assertNull(p.next)
         assertEquals(1f, p.progress, 0f)
         assertEquals(0L, p.remainingMillis)
     }
 
     @Test
-    fun `negative elapsed time is treated as baby`() {
+    fun `negative elapsed time is treated as first stage`() {
         val p = PetGrowth.progress(-MILLIS_PER_DAY)
-        assertEquals(PetStage.BABY, p.stage)
+        assertEquals(PetStage.S01, p.stage)
         assertEquals(0f, p.progress, 0f)
+    }
+
+    @Test
+    fun `stage names are specific for the cat and generic otherwise`() {
+        assertEquals("Enfumé", PetStageNames.of(PetType.CAT, PetStage.S01))
+        assertEquals("Oreilles-feuilles", PetStageNames.of(PetType.CAT, PetStage.S06))
+        assertEquals("Esprit ailé", PetStageNames.of(PetType.CAT, PetStage.S15))
+        assertEquals("Bébé", PetStageNames.of(PetType.DOG, PetStage.S01))
+        PetType.entries.forEach { pet ->
+            assertEquals(15, PetStage.entries.map { PetStageNames.of(pet, it) }.distinct().size)
+        }
     }
 
     @Test

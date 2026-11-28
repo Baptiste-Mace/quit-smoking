@@ -1,13 +1,17 @@
 package com.baptistemace.quitsmoking.ui.pets
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -16,16 +20,50 @@ import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 import com.baptistemace.quitsmoking.domain.PetStage
 import com.baptistemace.quitsmoking.domain.PetType
+import androidx.compose.ui.res.painterResource
 
 /**
- * Illustration vectorielle d'un animal à un stade de croissance donné.
- * L'animal grandit (échelle) et gagne un accessoire différent à chaque stade :
- * bébé (mèche), 1 semaine (pousse), 1 mois (nœud), 3 mois (écharpe),
- * 6 mois (écharpe + fleur), 1 an (écharpe + couronne + étoiles).
+ * Illustration d'un animal à un stade donné : image dédiée si l'animal en a ([PetImages]),
+ * sinon dessin vectoriel. [locked] affiche le stade grisé (pas encore atteint).
  */
 @Composable
-fun PetIllustration(pet: PetType, stage: PetStage, modifier: Modifier = Modifier) {
-    Canvas(modifier.aspectRatio(1f)) { drawPet(pet, stage) }
+fun PetIllustration(pet: PetType, stage: PetStage, modifier: Modifier = Modifier, locked: Boolean = false) {
+    val image = PetImages.of(pet, stage)
+    if (image != null) {
+        Image(
+            painter = painterResource(image),
+            contentDescription = null,
+            modifier = modifier.aspectRatio(1f),
+            colorFilter = if (locked) LockedFilter else null,
+            alpha = if (locked) 0.35f else 1f,
+        )
+    } else {
+        Canvas(
+            modifier
+                .aspectRatio(1f)
+                .alpha(if (locked) 0.35f else 1f),
+        ) { drawPet(pet, Look.of(stage)) }
+    }
+}
+
+private val LockedFilter = ColorFilter.colorMatrix(ColorMatrix().apply { setToSaturation(0f) })
+
+/**
+ * Les 6 dessins vectoriels historiques, réutilisés pour les 15 stades tant qu'un animal
+ * n'a pas ses images : bébé (mèche), 1 semaine (pousse), 1 mois (nœud), 3 mois (écharpe),
+ * 6 mois (écharpe + fleur), 1 an (écharpe + couronne + étoiles).
+ */
+internal enum class Look(val fromMillis: Long) {
+    BABY(0L),
+    ONE_WEEK(PetStage.S04.thresholdMillis),
+    ONE_MONTH(PetStage.S06.thresholdMillis),
+    THREE_MONTHS(PetStage.S08.thresholdMillis),
+    SIX_MONTHS(PetStage.S09.thresholdMillis),
+    ONE_YEAR(PetStage.S11.thresholdMillis);
+
+    companion object {
+        fun of(stage: PetStage): Look = entries.last { stage.thresholdMillis >= it.fromMillis }
+    }
 }
 
 private val STAGE_SCALE = floatArrayOf(0.6f, 0.68f, 0.76f, 0.84f, 0.92f, 1f)
@@ -41,15 +79,15 @@ private val BowRed = Color(0xFFE53935)
 /** Position de la tête (coordonnées normalisées 0..1) pour placer les accessoires. */
 private data class Anchor(val x: Float, val y: Float, val r: Float, val neckY: Float)
 
-private fun DrawScope.drawPet(pet: PetType, stage: PetStage) {
+private fun DrawScope.drawPet(pet: PetType, stage: Look) {
     val u = size.minDimension
     translate(left = (size.width - u) / 2f, top = (size.height - u) / 2f) {
         val pen = Pen(this, u)
         pen.oval(Color(0x1A000000), 0.5f, 0.93f, 0.5f, 0.06f)
-        if (stage == PetStage.ONE_YEAR) pen.sparkles()
+        if (stage == Look.ONE_YEAR) pen.sparkles()
         scale(STAGE_SCALE[stage.ordinal], pivot = Offset(u * 0.5f, u * 0.93f)) {
             val p = Pen(this, u)
-            val baby = stage == PetStage.BABY
+            val baby = stage == Look.BABY
             val anchor = when (pet) {
                 PetType.CAT -> p.cat(baby)
                 PetType.DOG -> p.dog(baby)
@@ -262,8 +300,8 @@ private class Pen(val s: DrawScope, val u: Float) {
         return Anchor(0.5f, 0.45f, 0.17f, 0.62f)
     }
 
-    fun hen(stage: PetStage): Anchor {
-        val chick = stage == PetStage.BABY || stage == PetStage.ONE_WEEK
+    fun hen(stage: Look): Anchor {
+        val chick = stage == Look.BABY || stage == Look.ONE_WEEK
         val body = if (chick) Color(0xFFFFE082) else Color(0xFFFFF8E1)
         val wing = if (chick) Color(0xFFFFD54F) else Color(0xFFEFE5CF)
         val beak = Color(0xFFFFA000)
@@ -283,7 +321,7 @@ private class Pen(val s: DrawScope, val u: Float) {
             circle(BowRed, 0.55f, 0.245f, 0.035f)
             oval(BowRed, 0.5f, 0.52f, 0.04f, 0.06f)
         }
-        eyes(0.5f, 0.37f, 0.13f, stage == PetStage.BABY)
+        eyes(0.5f, 0.37f, 0.13f, stage == Look.BABY)
         blush(0.5f, 0.44f, 0.2f)
         poly(beak, 0.46f, 0.43f, 0.54f, 0.43f, 0.5f, 0.49f)
         return Anchor(0.5f, 0.4f, 0.17f, 0.56f)
@@ -291,28 +329,28 @@ private class Pen(val s: DrawScope, val u: Float) {
 
     // --- Accessoires par stade ------------------------------------------------
 
-    fun accessories(a: Anchor, stage: PetStage) {
+    fun accessories(a: Anchor, stage: Look) {
         val top = a.y - a.r
-        if (stage.ordinal >= PetStage.THREE_MONTHS.ordinal) {
+        if (stage.ordinal >= Look.THREE_MONTHS.ordinal) {
             rect(ScarfGreen, a.x - a.r * 0.85f, a.neckY - 0.03f, a.r * 1.7f, 0.06f, 0.03f)
             rect(ScarfGreen, a.x + a.r * 0.35f, a.neckY - 0.01f, 0.05f, 0.12f, 0.015f)
             line(Color(0xFFA5D6A7), a.x - a.r * 0.6f, a.neckY, a.x + a.r * 0.6f, a.neckY, 0.008f)
         }
         when (stage) {
-            PetStage.BABY ->
+            Look.BABY ->
                 arc(Ink, a.x + 0.015f, top - 0.025f, 0.05f, 0.05f, 90f, 270f, 0.012f)
 
-            PetStage.ONE_WEEK -> {
+            Look.ONE_WEEK -> {
                 line(LeafGreen, a.x, top + 0.01f, a.x, top - 0.07f, 0.014f)
                 oval(LeafGreen, a.x - 0.035f, top - 0.07f, 0.07f, 0.035f)
                 oval(Color(0xFF81C784), a.x + 0.035f, top - 0.085f, 0.07f, 0.035f)
             }
 
-            PetStage.ONE_MONTH -> bow(a.x + a.r * 0.6f, a.y - a.r * 0.8f)
+            Look.ONE_MONTH -> bow(a.x + a.r * 0.6f, a.y - a.r * 0.8f)
 
-            PetStage.SIX_MONTHS -> flower(a.x + a.r * 0.55f, a.y - a.r * 0.85f)
+            Look.SIX_MONTHS -> flower(a.x + a.r * 0.55f, a.y - a.r * 0.85f)
 
-            PetStage.ONE_YEAR -> {
+            Look.ONE_YEAR -> {
                 val x = a.x
                 val y = top
                 poly(
@@ -325,7 +363,7 @@ private class Pen(val s: DrawScope, val u: Float) {
                 circle(Color(0xFF42A5F5), x + 0.055f, y + 0.0f, 0.01f)
             }
 
-            PetStage.THREE_MONTHS -> Unit
+            Look.THREE_MONTHS -> Unit
         }
     }
 

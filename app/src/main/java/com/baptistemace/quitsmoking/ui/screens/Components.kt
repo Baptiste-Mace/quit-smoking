@@ -22,14 +22,17 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.baptistemace.quitsmoking.domain.Formatters
 import com.baptistemace.quitsmoking.domain.PetStage
+import com.baptistemace.quitsmoking.domain.PetStageNames
 import com.baptistemace.quitsmoking.domain.PetType
 import com.baptistemace.quitsmoking.domain.StageProgress
 import com.baptistemace.quitsmoking.ui.pets.PetIllustration
+import com.baptistemace.quitsmoking.ui.pets.PetImages
 import com.baptistemace.quitsmoking.ui.theme.Nature
 import java.time.Instant
 import java.time.ZoneId
@@ -74,9 +77,9 @@ fun PetAvatar(pet: PetType, stage: PetStage, size: Dp, modifier: Modifier = Modi
         modifier
             .size(size)
             .clip(CircleShape)
-            .background(Nature.Mint)
+            .background(if (PetImages.has(pet)) Color.White else Nature.Mint)
             .border(4.dp, Color.White, CircleShape)
-            .padding(size / 12),
+            .padding(if (PetImages.has(pet)) size / 20 else size / 12),
         contentAlignment = Alignment.Center,
     ) {
         PetIllustration(pet, stage)
@@ -84,7 +87,7 @@ fun PetAvatar(pet: PetType, stage: PetStage, size: Dp, modifier: Modifier = Modi
 }
 
 @Composable
-fun StageProgressBar(progress: StageProgress, modifier: Modifier = Modifier) {
+fun StageProgressBar(progress: StageProgress, pet: PetType, modifier: Modifier = Modifier) {
     Column(modifier) {
         LinearProgressIndicator(
             progress = { progress.progress },
@@ -100,11 +103,15 @@ fun StageProgressBar(progress: StageProgress, modifier: Modifier = Modifier) {
             if (next == null) {
                 "Stade maximum atteint, bravo !"
             } else {
-                "Prochain stade : ${next.label} dans ${Formatters.remaining(progress.remainingMillis)}"
+                "Prochain stade : « ${PetStageNames.of(pet, next)} » dans " +
+                    "${Formatters.remaining(progress.remainingMillis)} (${next.timeLabel})"
             },
             style = MaterialTheme.typography.bodySmall,
             color = Nature.TextMuted,
-            modifier = Modifier.padding(top = 6.dp),
+            textAlign = TextAlign.Center,
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(top = 6.dp),
         )
     }
 }

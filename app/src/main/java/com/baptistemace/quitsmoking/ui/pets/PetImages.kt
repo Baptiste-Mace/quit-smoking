@@ -1,0 +1,35 @@
+package com.baptistemace.quitsmoking.ui.pets
+
+import androidx.annotation.DrawableRes
+import com.baptistemace.quitsmoking.R
+import com.baptistemace.quitsmoking.domain.PetStage
+import com.baptistemace.quitsmoking.domain.PetType
+
+/**
+ * Illustrations bitmap des animaux, une par stade (15).
+ *
+ * Pour ajouter un animal : déposer `pet_<animal>_01.webp` … `pet_<animal>_15.webp`
+ * (512×512, fond transparent) dans `res/drawable-nodpi/`, ajouter sa liste ici et,
+ * si besoin, ses noms de stades dans `PetStageNames`. Les animaux absents de cette
+ * table gardent leur dessin vectoriel.
+ */
+object PetImages {
+    private val BY_PET: Map<PetType, List<Int>> = mapOf(
+        PetType.CAT to listOf(
+            R.drawable.pet_cat_01, R.drawable.pet_cat_02, R.drawable.pet_cat_03,
+            R.drawable.pet_cat_04, R.drawable.pet_cat_05, R.drawable.pet_cat_06,
+            R.drawable.pet_cat_07, R.drawable.pet_cat_08, R.drawable.pet_cat_09,
+            R.drawable.pet_cat_10, R.drawable.pet_cat_11, R.drawable.pet_cat_12,
+            R.drawable.pet_cat_13, R.drawable.pet_cat_14, R.drawable.pet_cat_15,
+        ),
+    )
+
+    init {
+        BY_PET.values.forEach { require(it.size == PetStage.COUNT) }
+    }
+
+    fun has(pet: PetType): Boolean = pet in BY_PET
+
+    @DrawableRes
+    fun of(pet: PetType, stage: PetStage): Int? = BY_PET[pet]?.get(stage.ordinal)
+}

@@ -41,6 +41,7 @@ import com.baptistemace.quitsmoking.domain.PetStage
 import com.baptistemace.quitsmoking.domain.PetType
 import com.baptistemace.quitsmoking.domain.Profile
 import com.baptistemace.quitsmoking.ui.pets.PetIllustration
+import com.baptistemace.quitsmoking.ui.pets.PetImages
 import com.baptistemace.quitsmoking.ui.theme.Nature
 import java.time.Instant
 import java.time.LocalDate
@@ -232,7 +233,7 @@ private fun PetChoice(pet: PetType, selected: Boolean, onClick: () -> Unit, modi
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        PetIllustration(pet, PetStage.ONE_MONTH, Modifier.fillMaxWidth())
+        PetIllustration(pet, if (PetImages.has(pet)) PetStage.S03 else PetStage.S06, Modifier.fillMaxWidth())
         Text(
             pet.label,
             style = MaterialTheme.typography.labelLarge,

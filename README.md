@@ -7,7 +7,7 @@ Aucun compte, aucun pistage, aucune permission Internet : toutes les données re
 
 - **Onboarding** : cigarettes fumées par jour, prix du paquet, cigarettes par paquet (20 par défaut), date et heure d'arrêt, choix et nom de ton compagnon.
 - **Accueil** : compteur en direct « Libre depuis X j X h X min », argent économisé, cigarettes évitées, temps de vie gagné, CO₂ et eau préservés.
-- **Compagnon** : 6 animaux au choix (chat, chien, panda, poisson, triton, poule) dessinés en vectoriel, qui grandissent en 6 stades : bébé, 1 semaine, 1 mois, 3 mois, 6 mois, 1 an — avec barre de progression vers le stade suivant.
+- **Compagnon** : 6 animaux au choix (chat, chien, panda, poisson, triton, poule) qui évoluent en 15 stades : 0, 24 h, 72 h, 1 sem., 2 sem., 1 mois, 2 mois, 3 mois, 6 mois, 9 mois, 1 an, 2 ans, 5 ans, 10 ans, 15 ans — avec barre de progression, nom du prochain stade et grille d'évolution (stades à venir grisés). Le chat a ses propres illustrations (du chat enfumé à l'esprit de la forêt) ; les autres animaux gardent pour l'instant leurs dessins vectoriels. Pour ajouter les images d'un animal : déposer `pet_<animal>_01.webp` … `pet_<animal>_15.webp` (512×512, fond transparent) dans `app/src/main/res/drawable-nodpi/` et les déclarer dans `ui/pets/PetImages.kt` (noms de stades dans `PetStageNames`).
 - **Bienfaits** : frise chronologique (20 min → 15 ans) avec étapes atteintes / à venir et progression.
 - **« J'ai craqué »** : remet le compteur à zéro (après confirmation).
 - **Phrase au démarrage** : à chaque ouverture, un écran plein écran affiche une phrase positive (style PNL / auto-hypnose) avec un exercice de respiration guidée (« Inspire… expire… »). Tirage aléatoire sans répétition des 10 dernières phrases ; désactivable dans Réglages.

@@ -32,6 +32,8 @@ import androidx.compose.ui.unit.sp
 import com.baptistemace.quitsmoking.domain.DurationParts
 import com.baptistemace.quitsmoking.domain.Formatters
 import com.baptistemace.quitsmoking.domain.PetGrowth
+import com.baptistemace.quitsmoking.domain.PetStage
+import com.baptistemace.quitsmoking.domain.PetStageNames
 import com.baptistemace.quitsmoking.domain.Profile
 import com.baptistemace.quitsmoking.domain.QuitCalculator
 import com.baptistemace.quitsmoking.ui.theme.Nature
@@ -70,7 +72,7 @@ fun HomeScreen(profile: Profile, now: Long, onRelapse: () -> Unit) {
                 .padding(horizontal = 16.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
-            PetAvatar(profile.pet, growth.stage, 112.dp)
+            PetAvatar(profile.pet, growth.stage, 136.dp)
             Text(
                 profile.petName,
                 style = MaterialTheme.typography.titleLarge,
@@ -78,11 +80,11 @@ fun HomeScreen(profile: Profile, now: Long, onRelapse: () -> Unit) {
                 modifier = Modifier.padding(top = 8.dp),
             )
             Text(
-                "${profile.pet.label} · stade ${growth.stage.label}",
+                "${PetStageNames.of(profile.pet, growth.stage)} · stade ${growth.stage.number}/${PetStage.COUNT}",
                 style = MaterialTheme.typography.bodyMedium,
                 color = Nature.TextMuted,
             )
-            StageProgressBar(growth, Modifier.padding(horizontal = 24.dp, vertical = 10.dp))
+            StageProgressBar(growth, profile.pet, Modifier.padding(horizontal = 24.dp, vertical = 10.dp))
 
             Spacer(Modifier.height(6.dp))
             val packs = if (profile.cigarettesPerPack > 0) stats.cigarettesAvoided / profile.cigarettesPerPack else 0.0

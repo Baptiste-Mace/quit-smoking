@@ -14,16 +14,53 @@ enum class PetType(val label: String) {
     }
 }
 
-/** Stades de croissance de l'animal, avec le nombre de jours sans tabac requis. */
-enum class PetStage(val label: String, val days: Int) {
-    BABY("Bébé", 0),
-    ONE_WEEK("1 semaine", 7),
-    ONE_MONTH("1 mois", 30),
-    THREE_MONTHS("3 mois", 90),
-    SIX_MONTHS("6 mois", 180),
-    ONE_YEAR("1 an", 365);
+/**
+ * Les 15 stades de croissance de l'animal, avec la durée sans tabac requise.
+ * Les noms affichés dépendent de l'animal : voir [PetStageNames].
+ */
+enum class PetStage(val thresholdMillis: Long, val timeLabel: String) {
+    S01(0L, "0"),
+    S02(24 * H, "24 h"),
+    S03(72 * H, "72 h"),
+    S04(7 * D, "1 sem."),
+    S05(14 * D, "2 sem."),
+    S06(30 * D, "1 mois"),
+    S07(60 * D, "2 mois"),
+    S08(90 * D, "3 mois"),
+    S09(180 * D, "6 mois"),
+    S10(270 * D, "9 mois"),
+    S11(365 * D, "1 an"),
+    S12(2 * 365 * D, "2 ans"),
+    S13(5 * 365 * D, "5 ans"),
+    S14(10 * 365 * D, "10 ans"),
+    S15(15 * 365 * D, "15 ans");
 
-    val thresholdMillis: Long get() = days * QuitCalculator.MILLIS_PER_DAY
+    /** Numéro du stade, de 1 à [COUNT]. */
+    val number: Int get() = ordinal + 1
+
+    companion object {
+        val COUNT: Int get() = entries.size
+    }
+}
+
+private const val H = QuitCalculator.MILLIS_PER_HOUR
+private const val D = QuitCalculator.MILLIS_PER_DAY
+
+/** Noms des stades : propres à chaque animal quand il a ses illustrations, génériques sinon. */
+object PetStageNames {
+    private val GENERIC = listOf(
+        "Bébé", "Réveil", "Couleurs", "Pousse", "Joueur", "Curieux", "Bondissant", "Fleuri",
+        "Robuste", "Fier", "Majestueux", "Ancien", "Gardien", "Sage", "Légende",
+    )
+
+    private val BY_PET: Map<PetType, List<String>> = mapOf(
+        PetType.CAT to listOf(
+            "Enfumé", "Réveil", "Couleurs", "Pousse", "Joueur", "Oreilles-feuilles", "Bondissant",
+            "Fleuri", "Feuillu", "Lynx", "Crinière", "Écorce", "Gardien", "Sage", "Esprit ailé",
+        ),
+    )
+
+    fun of(pet: PetType, stage: PetStage): String = (BY_PET[pet] ?: GENERIC)[stage.ordinal]
 }
 
 data class StageProgress(
