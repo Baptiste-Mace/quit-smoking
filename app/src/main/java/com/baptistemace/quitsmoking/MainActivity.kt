@@ -17,8 +17,16 @@ class MainActivity : ComponentActivity() {
         setContent {
             QuitSmokingTheme {
                 val state by viewModel.state.collectAsState()
+                val launchDecided by viewModel.launchDecided.collectAsState()
+                val launchPhrase by viewModel.launchPhrase.collectAsState()
+                val showLaunchPhrases by viewModel.showLaunchPhrases.collectAsState()
                 AppRoot(
                     state = state,
+                    launchDecided = launchDecided,
+                    launchPhrase = launchPhrase,
+                    showLaunchPhrases = showLaunchPhrases,
+                    onDismissPhrase = viewModel::dismissLaunchPhrase,
+                    onShowLaunchPhrasesChange = viewModel::setShowLaunchPhrases,
                     onSave = viewModel::save,
                     onRelapse = viewModel::relapse,
                     onResetAll = viewModel::resetAll,

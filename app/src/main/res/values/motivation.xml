@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Phrases originales, écrites pour cette application et inspirées de l'approche
+    d'Allen Carr (aucune citation du livre, aucune affiliation).
+    Le mot entre astérisques est affiché en gras.
+-->
+<resources>
+    <string-array name="motivation_phrases">
+        <item>Tu n\'abandonnes *rien*. Tu te libères, et chaque respiration te le confirme.</item>
+        <item>La cigarette ne t\'a jamais rien donné : elle calmait seulement le *manque* qu\'elle avait elle-même créé.</item>
+        <item>Pas besoin de *volonté* : tu as simplement compris, et ce qu\'on a compris ne s\'oublie pas.</item>
+        <item>Ce petit manque, c\'est le *dernier soupir* du piège. Il s\'affaiblit, et toi tu te renforces.</item>
+        <item>À chaque inspiration, ton corps te *remercie*. À chaque expiration, tu laisses partir le vieux réflexe.</item>
+        <item>Tu n\'es pas un fumeur qui se prive. Tu es un *non-fumeur*, et c\'est ça, le vrai plaisir.</item>
+        <item>Imagine-toi dans un an : souffle long, goût retrouvé, argent en poche. Cette personne, c\'est *déjà toi*.</item>
+        <item>Respire lentement. Sens l\'air frais remplir tes poumons. C\'est *ça*, la vraie détente.</item>
+        <item>Il n\'y a rien à regretter : on ne regrette pas une *prison* dont on vient de sortir.</item>
+        <item>Chaque minute sans fumer est une minute *gagnée*, pas une minute sacrifiée.</item>
+        <item>Tu remarques déjà comme ton souffle devient plus *libre*, plus profond, plus calme.</item>
+        <item>L\'envie passe comme un nuage. Toi, tu restes le *ciel*, vaste et tranquille.</item>
+        <item>Tu n\'as rien perdu. Tu as *retrouvé* ton temps, ton argent et ton énergie.</item>
+        <item>Le stress, tu l\'affrontes maintenant les mains *libres* et la tête claire.</item>
+        <item>Inspire la confiance, expire le doute. Tu sais exactement *pourquoi* tu es libre.</item>
+        <item>La cigarette promettait du calme et ne livrait que du manque. Ce *marché de dupes*, c\'est fini.</item>
+        <item>Ton corps se répare en ce moment même, cellule après cellule, *sans effort*.</item>
+        <item>Chaque fois que tu dis « non merci », tu te sens un peu plus *fier*.</item>
+        <item>Tu goûtes à nouveau les saveurs, tu sens à nouveau les parfums. Le monde *revient*.</item>
+        <item>Être non-fumeur n\'est pas un combat. C\'est un *soulagement*.</item>
+        <item>Ferme les yeux un instant. Respire. Remarque à quel point tu es *bien* sans elle.</item>
+        <item>Le petit monstre du manque a faim, mais tu ne le nourris plus. Il *disparaît*.</item>
+        <item>Tu n\'as pas besoin d\'une cigarette pour profiter de ce moment. Tu en profites *pleinement*.</item>
+        <item>Ton cœur bat plus calmement. Ton sang transporte plus d\'*oxygène*. Tu le sens.</item>
+        <item>Aujourd\'hui, tu choisis la *liberté*. Et ce choix devient chaque jour plus facile.</item>
+        <item>Les fumeurs envient souvent les non-fumeurs. Aujourd\'hui, *c\'est toi* qu\'on envie.</item>
+        <item>Tu ne te prives de rien : c\'est la cigarette qui te privait de *tout le reste*.</item>
+        <item>Une envie ? Accueille-la, souris-lui : c\'est la preuve que le piège *se referme sans toi*.</item>
+        <item>Tes mains, ton souffle, tes vêtements : tout sent le *frais* maintenant.</item>
+        <item>Tu montes les escaliers, tu marches, tu cours : ton corps retrouve son *élan*.</item>
+        <item>Il n\'existe pas de « juste une ». Et tu n\'en as *pas besoin*, puisque tu es déjà comblé.</item>
+        <item>Inspire sur quatre temps… expire sur quatre temps… Ce calme vient de *toi*, pas d\'elle.</item>
+        <item>Chaque jour sans fumer, ton compagnon grandit, et *toi aussi*.</item>
+        <item>Le café, le repas, la pause : tu les savoures maintenant *pour ce qu\'ils sont*.</item>
+        <item>Tu as échangé une dépendance contre la *liberté*. C\'est le meilleur échange de ta vie.</item>
+        <item>Tu n\'attends plus rien de la cigarette, car tu sais qu\'elle n\'avait *rien à offrir*.</item>
+        <item>Ton énergie remonte doucement, comme la marée. Laisse-la te *porter*.</item>
+        <item>Respire profondément : cet air pur, tu l\'as *mérité*, et il est à toi.</item>
+        <item>Tu te réveilles plus léger, la gorge claire. Chaque matin est une *victoire tranquille*.</item>
+        <item>Tu n\'es plus esclave d\'un paquet. Tu décides de tes journées, *librement*.</item>
+        <item>La peur d\'arrêter était le piège lui-même. Tu viens de le *traverser*.</item>
+        <item>Tu peux être fier de toi : ce que tu fais en ce moment est *immense*.</item>
+        <item>Pense à l\'argent économisé : un *cadeau* que tu te fais chaque jour.</item>
+        <item>Remarque le silence dans ta tête quand l\'envie se tait. Ce silence, c\'est la *paix*.</item>
+        <item>Tu respires comme un enfant qui court dans un jardin : *pleinement*, sans retenue.</item>
+        <item>Chaque cigarette non fumée est une *bonne nouvelle* pour ton corps.</item>
+        <item>Tu ne luttes pas contre une envie : tu *observes* une vieille habitude qui s\'éteint.</item>
+        <item>Ton sourire est plus éclatant, ta peau plus lumineuse. Le *changement* se voit.</item>
+        <item>Laisse chaque expiration emporter un peu de tension. Tu es *détendu*, naturellement.</item>
+        <item>Tu as repris le *contrôle*. Et c\'est une sensation merveilleuse.</item>
+        <item>Les jours passent et l\'envie devient un *souvenir* de plus en plus lointain.</item>
+        <item>Tu offres à ceux que tu aimes un air plus pur et un toi *en meilleure santé*.</item>
+        <item>Être libre, c\'est ne plus compter ses cigarettes. C\'est compter ses *jours de bonheur*.</item>
+        <item>Tu sens la *fierté* monter doucement en toi. Laisse-la grandir.</item>
+        <item>Chaque respiration profonde te rappelle que tes poumons *guérissent*.</item>
+        <item>Rien ne te manque. Tout ce dont tu as besoin pour être bien est *déjà en toi*.</item>
+        <item>Le plus difficile, c\'était de croire que ce serait difficile. Tu vois : c\'est *simple*.</item>
+        <item>Aujourd\'hui est un *beau jour* pour rester libre. Comme hier, comme demain.</item>
+        <item>Tu avances, léger et serein. Derrière toi, la fumée se *dissipe* pour de bon.</item>
+        <item>Inspire… tu es libre. Expire… tu es *bien*. Et c\'est ainsi, maintenant.</item>
+    </string-array>
+</resources>

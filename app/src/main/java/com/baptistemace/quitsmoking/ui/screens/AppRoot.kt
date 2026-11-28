@@ -38,6 +38,11 @@ private enum class Tab(val label: String, val icon: ImageVector) {
 @Composable
 fun AppRoot(
     state: AppState,
+    launchDecided: Boolean,
+    launchPhrase: String?,
+    showLaunchPhrases: Boolean,
+    onDismissPhrase: () -> Unit,
+    onShowLaunchPhrasesChange: (Boolean) -> Unit,
     onSave: (Profile) -> Unit,
     onRelapse: () -> Unit,
     onResetAll: () -> Unit,
@@ -45,13 +50,22 @@ fun AppRoot(
     when (state) {
         AppState.Loading -> Box(Modifier.fillMaxSize())
         AppState.Onboarding -> OnboardingScreen(onDone = onSave)
-        is AppState.Ready -> MainScaffold(state.profile, onSave, onRelapse, onResetAll)
+        is AppState.Ready -> when {
+            !launchDecided -> Box(Modifier.fillMaxSize())
+            launchPhrase != null ->
+                MotivationSplash(state.profile, System.currentTimeMillis(), launchPhrase, onDismissPhrase)
+            else -> MainScaffold(
+                state.profile, showLaunchPhrases, onShowLaunchPhrasesChange, onSave, onRelapse, onResetAll,
+            )
+        }
     }
 }
 
 @Composable
 private fun MainScaffold(
     profile: Profile,
+    showLaunchPhrases: Boolean,
+    onShowLaunchPhrasesChange: (Boolean) -> Unit,
     onSave: (Profile) -> Unit,
     onRelapse: () -> Unit,
     onResetAll: () -> Unit,
@@ -88,7 +102,9 @@ private fun MainScaffold(
                 Tab.HOME -> HomeScreen(profile, now, onRelapse)
                 Tab.BENEFITS -> BenefitsScreen(profile, now)
                 Tab.PET -> PetScreen(profile, now)
-                Tab.SETTINGS -> SettingsScreen(profile, onSave, onResetAll)
+                Tab.SETTINGS -> SettingsScreen(
+                    profile, showLaunchPhrases, onShowLaunchPhrasesChange, onSave, onResetAll,
+                )
             }
         }
     }

@@ -3,12 +3,14 @@ package com.baptistemace.quitsmoking.data
 import android.content.Context
 import androidx.datastore.core.DataStore
 import androidx.datastore.preferences.core.Preferences
+import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.doublePreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.longPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.preferencesDataStore
+import com.baptistemace.quitsmoking.domain.MotivationPicker
 import com.baptistemace.quitsmoking.domain.PetType
 import com.baptistemace.quitsmoking.domain.Profile
 import kotlinx.coroutines.flow.Flow
@@ -26,6 +28,25 @@ class ProfileRepository(private val context: Context) {
         val QUIT_MILLIS = longPreferencesKey("quit_epoch_millis")
         val PET = stringPreferencesKey("pet")
         val PET_NAME = stringPreferencesKey("pet_name")
+        val SHOW_PHRASES = booleanPreferencesKey("show_launch_phrases")
+        val RECENT_PHRASES = stringPreferencesKey("recent_phrases")
+    }
+
+    val showLaunchPhrases: Flow<Boolean> = context.dataStore.data.map { it[Keys.SHOW_PHRASES] ?: true }
+
+    suspend fun setShowLaunchPhrases(enabled: Boolean) {
+        context.dataStore.edit { it[Keys.SHOW_PHRASES] = enabled }
+    }
+
+    /** Tire une phrase en évitant les dernières affichées, et mémorise le tirage. */
+    suspend fun nextPhraseIndex(count: Int): Int {
+        var picked = 0
+        context.dataStore.edit { p ->
+            val recent = MotivationPicker.decode(p[Keys.RECENT_PHRASES])
+            picked = MotivationPicker.pick(count, recent)
+            p[Keys.RECENT_PHRASES] = MotivationPicker.encode(MotivationPicker.remember(recent, picked))
+        }
+        return picked
     }
 
     /** `null` tant que l'onboarding n'a pas été complété. */

@@ -10,7 +10,8 @@ Aucun compte, aucun pistage, aucune permission Internet : toutes les données re
 - **Compagnon** : 6 animaux au choix (chat, chien, panda, poisson, triton, poule) dessinés en vectoriel, qui grandissent en 6 stades : bébé, 1 semaine, 1 mois, 3 mois, 6 mois, 1 an — avec barre de progression vers le stade suivant.
 - **Bienfaits** : frise chronologique (20 min → 15 ans) avec étapes atteintes / à venir et progression.
 - **« J'ai craqué »** : remet le compteur à zéro (après confirmation).
-- **Réglages** : modification de toutes les informations, effacement des données.
+- **Phrase au démarrage** : à chaque ouverture, un écran plein écran affiche une phrase positive (style PNL / auto-hypnose) avec un exercice de respiration guidée (« Inspire… expire… »). Tirage aléatoire sans répétition des 10 dernières phrases ; désactivable dans Réglages.
+- **Réglages** : modification de toutes les informations, phrase au démarrage, effacement des données.
 
 ## Calculs et sources
 
@@ -26,6 +27,12 @@ Aucun compte, aucun pistage, aucune permission Internet : toutes les données re
 Conventions : 1 mois = 30 jours, 1 an = 365 jours. Valeurs indicatives, elles ne remplacent pas un avis médical.
 Besoin d'aide ? **Tabac Info Service : 39 89**.
 
+## Phrases de motivation
+
+Les ~60 phrases (`app/src/main/res/values/motivation.xml`) sont des **textes originaux** écrits pour cette application,
+*inspirés de l'approche d'Allen Carr* (rien à sacrifier, pas besoin de volonté, le manque comme dernier sursaut du piège,
+la joie d'être non-fumeur). Elles ne citent pas son livre et le projet n'a **aucune affiliation** avec Allen Carr ou Allen Carr's Easyway.
+
 ## Stack
 
 Kotlin, Jetpack Compose (Material 3), DataStore Preferences. `minSdk 26`, `targetSdk 34`.
@@ -36,7 +43,7 @@ Prérequis : JDK 17 et le SDK Android (ou Android Studio, qui fournit les deux).
 
 ```bash
 # SDK : définir ANDROID_HOME ou créer local.properties avec sdk.dir=/chemin/vers/Android/sdk
-./gradlew testDebugUnitTest   # tests unitaires (calculs, stades, bienfaits)
+./gradlew testDebugUnitTest   # tests unitaires (calculs, stades, bienfaits, phrases)
 ./gradlew assembleDebug       # APK : app/build/outputs/apk/debug/app-debug.apk
 ./gradlew installDebug        # installation sur un appareil/émulateur connecté
 ```
