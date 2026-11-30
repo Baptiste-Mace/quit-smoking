@@ -1,0 +1,31 @@
+<b>Quit smoking</b> t'accompagne au quotidien après ta dernière cigarette. L'app est gratuite, sans publicité, sans compte et sans pistage.
+
+<b>Tes progrès en direct</b>
+<ul>
+<li>Temps libre depuis l'arrêt, à la minute près</li>
+<li>Argent économisé et paquets non achetés</li>
+<li>Cigarettes évitées</li>
+<li>Espérance de vie gagnée (≈ 20 min par cigarette évitée)</li>
+<li>CO₂ évité et eau préservée</li>
+</ul>
+
+<b>Un compagnon qui grandit avec toi</b>
+Choisis ton animal (chat, chien, panda, poisson, triton ou poule) et donne-lui un nom. Il commence gris et enfumé, puis reprend des couleurs et évolue en esprit de la forêt au fil de 15 stades illustrés, de 24 heures à 15 ans sans tabac. Touche un stade gagné pour le revoir en plein écran.
+
+<b>Les bienfaits pour ta santé</b>
+Une frise de 12 étapes, de 20 minutes à 15 ans : tension, oxygène, goût et odorat, souffle, risque cardiaque… Tu vois ce que tu as déjà gagné et ce qui arrive bientôt.
+
+<b>Une phrase pour respirer</b>
+À chaque ouverture, une phrase positive accompagnée d'un exercice de respiration. Ces phrases sont originales, inspirées de l'approche d'Allen Carr (sans affiliation). Tu peux les désactiver dans les réglages.
+
+<b>Un bouton « J'ai craqué »</b>
+Pour repartir de zéro sans culpabiliser.
+
+<b>Respect de ta vie privée</b>
+<ul>
+<li>Aucune permission, pas même l'accès à Internet</li>
+<li>Toutes les données restent sur ton téléphone</li>
+<li>Code source ouvert, licence MIT</li>
+</ul>
+
+Sources : étude UCL 2024 (vie gagnée), OMS « Tobacco: poisoning our planet » 2022 (CO₂, eau), OMS et Tabac Info Service (bienfaits). Les valeurs sont indicatives et ne remplacent pas un avis médical. Besoin d'aide ? Tabac Info Service : 39 89.

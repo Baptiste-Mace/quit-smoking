@@ -1,0 +1,33 @@
+<i>The app is in French.</i>
+
+<b>Quit smoking</b> supports you every day after your last cigarette. It is free, with no ads, no account and no tracking.
+
+<b>Your progress, live</b>
+<ul>
+<li>Time smoke-free, to the minute</li>
+<li>Money saved and packs not bought</li>
+<li>Cigarettes avoided</li>
+<li>Life expectancy gained (≈ 20 min per cigarette avoided)</li>
+<li>CO₂ avoided and water saved</li>
+</ul>
+
+<b>A companion that grows with you</b>
+Pick your pet (cat, dog, panda, fish, newt or hen) and give it a name. It starts grey and smoky, then regains its colours and turns into a forest spirit across 15 illustrated stages, from 24 hours to 15 years smoke-free. Tap a stage you have reached to see it full screen.
+
+<b>Health benefits</b>
+A timeline of 12 milestones, from 20 minutes to 15 years: blood pressure, oxygen, taste and smell, breathing, heart risk… See what you have already gained and what comes next.
+
+<b>A phrase to breathe</b>
+Each time you open the app, a positive phrase with a breathing exercise. The phrases are original, inspired by Allen Carr's approach (no affiliation). You can turn them off in the settings.
+
+<b>An "I slipped" button</b>
+To start again from zero, without guilt.
+
+<b>Your privacy</b>
+<ul>
+<li>No permissions, not even Internet access</li>
+<li>All data stays on your phone</li>
+<li>Open source, MIT licence</li>
+</ul>
+
+Sources: UCL 2024 study (life gained), WHO "Tobacco: poisoning our planet" 2022 (CO₂, water), WHO and Tabac Info Service (benefits). Values are indicative and are not medical advice.

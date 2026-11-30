@@ -1,0 +1,7 @@
+Première version.
+• Compteur en direct : temps sans tabac, argent économisé, cigarettes évitées, vie gagnée, CO₂ et eau
+• 6 compagnons illustrés (chat, chien, panda, poisson, triton, poule) qui évoluent en 15 stades, avec galerie plein écran
+• Frise des 12 bienfaits pour la santé
+• Phrase de motivation et respiration guidée à l'ouverture (désactivable)
+• Bouton « J'ai craqué »
+• 100 % hors ligne : aucune permission, aucune pub, aucun pistage
