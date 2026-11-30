@@ -233,7 +233,7 @@ private fun PetChoice(pet: PetType, selected: Boolean, onClick: () -> Unit, modi
             .padding(8.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        PetIllustration(pet, if (PetImages.has(pet)) PetStage.S03 else PetStage.S06, Modifier.fillMaxWidth())
+        PetIllustration(pet, if (PetImages.has(pet)) PetStage.S03 else PetStage.S06, Modifier.fillMaxWidth(), grow = false)
         Text(
             pet.label,
             style = MaterialTheme.typography.labelLarge,

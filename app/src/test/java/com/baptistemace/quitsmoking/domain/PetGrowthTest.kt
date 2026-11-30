@@ -53,6 +53,16 @@ class PetGrowthTest {
     }
 
     @Test
+    fun `image grows from 62 to 100 percent across stages`() {
+        assertEquals(0.62f, PetGrowth.imageScale(PetStage.S01), 1e-6f)
+        assertEquals(0.81f, PetGrowth.imageScale(PetStage.S08), 1e-6f)
+        assertEquals(1f, PetGrowth.imageScale(PetStage.S15), 1e-6f)
+        PetStage.entries.zipWithNext().forEach { (a, b) ->
+            assertTrue(PetGrowth.imageScale(a) < PetGrowth.imageScale(b))
+        }
+    }
+
+    @Test
     fun `negative elapsed time is treated as first stage`() {
         val p = PetGrowth.progress(-MILLIS_PER_DAY)
         assertEquals(PetStage.S01, p.stage)
@@ -67,7 +77,9 @@ class PetGrowthTest {
         assertEquals("Joyeux", PetStageNames.of(PetType.FISH, PetStage.S05))
         assertEquals("Nageoires d’or", PetStageNames.of(PetType.FISH, PetStage.S06))
         assertEquals("Dragon céleste", PetStageNames.of(PetType.FISH, PetStage.S15))
-        assertEquals("Bébé", PetStageNames.of(PetType.DOG, PetStage.S01))
+        assertEquals("Collier de feuilles", PetStageNames.of(PetType.DOG, PetStage.S06))
+        assertEquals("Grand hurleur", PetStageNames.of(PetType.DOG, PetStage.S15))
+        assertEquals("Bébé", PetStageNames.of(PetType.PANDA, PetStage.S01))
         PetType.entries.forEach { pet ->
             assertEquals(15, PetStage.entries.map { PetStageNames.of(pet, it) }.distinct().size)
         }

@@ -62,6 +62,11 @@ object PetStageNames {
             "Enfumé", "Réveil", "Couleurs", "Pousse", "Joyeux", "Nageoires d’or", "Voile", "Lotus",
             "Cascade", "Dragonnet", "Serpentin", "Perle", "Tourbillon", "Dragon des vagues", "Dragon céleste",
         ),
+        PetType.DOG to listOf(
+            "Enfumé", "Réveil", "Couleurs", "Pousse", "Joueur", "Collier de feuilles", "Feuillu",
+            "Liane fleurie", "Crinière", "Loup roux", "Couronne fleurie", "Écorce", "Gardien",
+            "Esprit étoilé", "Grand hurleur",
+        ),
     )
 
     fun of(pet: PetType, stage: PetStage): String = (BY_PET[pet] ?: GENERIC)[stage.ordinal]
@@ -77,6 +82,12 @@ data class StageProgress(
 )
 
 object PetGrowth {
+    private const val MIN_IMAGE_SCALE = 0.62f
+
+    /** Taille relative de l'illustration selon le stade : 62 % au stade 1, 100 % au stade 15. */
+    fun imageScale(stage: PetStage): Float =
+        MIN_IMAGE_SCALE + (1f - MIN_IMAGE_SCALE) * stage.ordinal / (PetStage.COUNT - 1)
+
     fun stageFor(elapsedMillis: Long): PetStage =
         PetStage.entries.last { elapsedMillis >= it.thresholdMillis }
 
