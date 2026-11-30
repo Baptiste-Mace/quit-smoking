@@ -17,7 +17,7 @@ import com.baptistemace.quitsmoking.domain.PetType
 /**
  * Illustration d'un animal à un stade donné ([PetImages]). [locked] affiche le stade grisé
  * (pas encore atteint). Avec [grow], l'image grandit avec le stade ([PetGrowth.imageScale]),
- * pieds posés en bas du cadre.
+ * centrée dans son cadre.
  */
 @Composable
 fun PetIllustration(
@@ -27,7 +27,7 @@ fun PetIllustration(
     locked: Boolean = false,
     grow: Boolean = true,
 ) {
-    Box(modifier.aspectRatio(1f), contentAlignment = Alignment.BottomCenter) {
+    Box(modifier.aspectRatio(1f), contentAlignment = Alignment.Center) {
         Image(
             painter = painterResource(PetImages.of(pet, stage)),
             contentDescription = null,
