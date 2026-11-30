@@ -59,13 +59,14 @@ object PetStageNames {
             "Fleuri", "Feuillu", "Lynx", "Crinière", "Écorce", "Gardien", "Sage", "Esprit ailé",
         ),
         PetType.FISH to listOf(
-            "Enfumé", "Réveil", "Couleurs", "Pousse", "Joyeux", "Nageoires d’or", "Voile", "Lotus",
-            "Cascade", "Dragonnet", "Serpentin", "Perle", "Tourbillon", "Dragon des vagues", "Dragon céleste",
+            "Enfumé", "Réveil", "Pousse", "Éclaboussure", "Nénuphar", "Lotus", "Joyeux", "Vague",
+            "Dragonnet", "Perle de jade", "Cornes d’or", "Serpentin", "Perle des flots",
+            "Dragon des vagues", "Dragon céleste",
         ),
         PetType.DOG to listOf(
-            "Enfumé", "Réveil", "Couleurs", "Pousse", "Joueur", "Collier de feuilles", "Feuillu",
-            "Liane fleurie", "Crinière", "Loup roux", "Couronne fleurie", "Écorce", "Gardien",
-            "Esprit étoilé", "Grand hurleur",
+            "Enfumé", "Réveil", "Couleurs", "Pousse", "Joueur", "Collier de feuilles", "Liane fleurie",
+            "Lueur", "Souffle vert", "Loup roux", "Couronne fleurie", "Écorce", "Gardien",
+            "Hurleur", "Esprit étoilé",
         ),
     )
 
