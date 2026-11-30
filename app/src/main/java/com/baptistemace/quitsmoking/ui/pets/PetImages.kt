@@ -36,6 +36,20 @@ object PetImages {
             R.drawable.pet_dog_10, R.drawable.pet_dog_11, R.drawable.pet_dog_12,
             R.drawable.pet_dog_13, R.drawable.pet_dog_14, R.drawable.pet_dog_15,
         ),
+        PetType.NEWT to listOf(
+            R.drawable.pet_newt_01, R.drawable.pet_newt_02, R.drawable.pet_newt_03,
+            R.drawable.pet_newt_04, R.drawable.pet_newt_05, R.drawable.pet_newt_06,
+            R.drawable.pet_newt_07, R.drawable.pet_newt_08, R.drawable.pet_newt_09,
+            R.drawable.pet_newt_10, R.drawable.pet_newt_11, R.drawable.pet_newt_12,
+            R.drawable.pet_newt_13, R.drawable.pet_newt_14, R.drawable.pet_newt_15,
+        ),
+        PetType.HEN to listOf(
+            R.drawable.pet_hen_01, R.drawable.pet_hen_02, R.drawable.pet_hen_03,
+            R.drawable.pet_hen_04, R.drawable.pet_hen_05, R.drawable.pet_hen_06,
+            R.drawable.pet_hen_07, R.drawable.pet_hen_08, R.drawable.pet_hen_09,
+            R.drawable.pet_hen_10, R.drawable.pet_hen_11, R.drawable.pet_hen_12,
+            R.drawable.pet_hen_13, R.drawable.pet_hen_14, R.drawable.pet_hen_15,
+        ),
     )
 
     init {

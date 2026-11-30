@@ -80,6 +80,10 @@ class PetGrowthTest {
         assertEquals("Souffle vert", PetStageNames.of(PetType.DOG, PetStage.S09))
         assertEquals("Hurleur", PetStageNames.of(PetType.DOG, PetStage.S14))
         assertEquals("Esprit étoilé", PetStageNames.of(PetType.DOG, PetStage.S15))
+        assertEquals("Taches dorées", PetStageNames.of(PetType.NEWT, PetStage.S08))
+        assertEquals("Esprit irisé", PetStageNames.of(PetType.NEWT, PetStage.S15))
+        assertEquals("Œuf enfumé", PetStageNames.of(PetType.HEN, PetStage.S01))
+        assertEquals("Phénix céleste", PetStageNames.of(PetType.HEN, PetStage.S15))
         assertEquals("Bébé", PetStageNames.of(PetType.PANDA, PetStage.S01))
         PetType.entries.forEach { pet ->
             assertEquals(15, PetStage.entries.map { PetStageNames.of(pet, it) }.distinct().size)

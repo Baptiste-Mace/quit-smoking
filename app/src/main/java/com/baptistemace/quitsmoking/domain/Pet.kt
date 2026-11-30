@@ -68,6 +68,16 @@ object PetStageNames {
             "Lueur", "Souffle vert", "Loup roux", "Couronne fleurie", "Écorce", "Gardien",
             "Hurleur", "Esprit étoilé",
         ),
+        PetType.NEWT to listOf(
+            "Enfumé", "Réveil", "Couleurs", "Pousse", "Nénuphar", "Grand nénuphar", "Crête",
+            "Taches dorées", "Lotus", "Rocher", "Ailes de fée", "Cristal", "Couronne de feuilles",
+            "Cascade", "Esprit irisé",
+        ),
+        PetType.HEN to listOf(
+            "Œuf enfumé", "Fissure", "Éclosion", "Pousse", "Poussin", "Ailes vertes", "Plumes claires",
+            "Poule rousse", "Envol", "Tourbillon vert", "Flamboyante", "Plumes-feuilles", "Esprit vert",
+            "Soleil", "Phénix céleste",
+        ),
     )
 
     fun of(pet: PetType, stage: PetStage): String = (BY_PET[pet] ?: GENERIC)[stage.ordinal]
