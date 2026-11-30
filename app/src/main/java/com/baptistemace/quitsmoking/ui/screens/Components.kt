@@ -32,7 +32,6 @@ import com.baptistemace.quitsmoking.domain.PetStageNames
 import com.baptistemace.quitsmoking.domain.PetType
 import com.baptistemace.quitsmoking.domain.StageProgress
 import com.baptistemace.quitsmoking.ui.pets.PetIllustration
-import com.baptistemace.quitsmoking.ui.pets.PetImages
 import com.baptistemace.quitsmoking.ui.theme.Nature
 import java.time.Instant
 import java.time.ZoneId
@@ -77,9 +76,9 @@ fun PetAvatar(pet: PetType, stage: PetStage, size: Dp, modifier: Modifier = Modi
         modifier
             .size(size)
             .clip(CircleShape)
-            .background(if (PetImages.has(pet)) Color.White else Nature.Mint)
+            .background(Color.White)
             .border(4.dp, Color.White, CircleShape)
-            .padding(if (PetImages.has(pet)) size / 20 else size / 12),
+            .padding(size / 20),
         contentAlignment = Alignment.Center,
     ) {
         PetIllustration(pet, stage)

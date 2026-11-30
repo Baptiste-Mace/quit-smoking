@@ -46,13 +46,8 @@ enum class PetStage(val thresholdMillis: Long, val timeLabel: String) {
 private const val H = QuitCalculator.MILLIS_PER_HOUR
 private const val D = QuitCalculator.MILLIS_PER_DAY
 
-/** Noms des stades : propres à chaque animal quand il a ses illustrations, génériques sinon. */
+/** Noms des stades, propres à chaque animal (un par illustration). */
 object PetStageNames {
-    private val GENERIC = listOf(
-        "Bébé", "Réveil", "Couleurs", "Pousse", "Joueur", "Curieux", "Bondissant", "Fleuri",
-        "Robuste", "Fier", "Majestueux", "Ancien", "Gardien", "Sage", "Légende",
-    )
-
     private val BY_PET: Map<PetType, List<String>> = mapOf(
         PetType.CAT to listOf(
             "Enfumé", "Réveil", "Couleurs", "Pousse", "Joueur", "Oreilles-feuilles", "Bondissant",
@@ -68,6 +63,11 @@ object PetStageNames {
             "Lueur", "Souffle vert", "Loup roux", "Couronne fleurie", "Écorce", "Gardien",
             "Hurleur", "Esprit étoilé",
         ),
+        PetType.PANDA to listOf(
+            "Enfumé", "Réveil", "Petit panda", "Premier bambou", "Gourmand", "Croqueur",
+            "Bâton de bambou", "Fleur", "Kung-fu", "Moine", "Armure de bambou", "Méditation",
+            "Couronne de feuilles", "Anneau de jade", "Sage céleste",
+        ),
         PetType.NEWT to listOf(
             "Enfumé", "Réveil", "Couleurs", "Pousse", "Nénuphar", "Grand nénuphar", "Crête",
             "Taches dorées", "Lotus", "Rocher", "Ailes de fée", "Cristal", "Couronne de feuilles",
@@ -80,7 +80,7 @@ object PetStageNames {
         ),
     )
 
-    fun of(pet: PetType, stage: PetStage): String = (BY_PET[pet] ?: GENERIC)[stage.ordinal]
+    fun of(pet: PetType, stage: PetStage): String = BY_PET.getValue(pet)[stage.ordinal]
 }
 
 data class StageProgress(

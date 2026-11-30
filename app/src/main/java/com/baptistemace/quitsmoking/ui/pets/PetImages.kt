@@ -6,12 +6,11 @@ import com.baptistemace.quitsmoking.domain.PetStage
 import com.baptistemace.quitsmoking.domain.PetType
 
 /**
- * Illustrations bitmap des animaux, une par stade (15).
+ * Illustrations des animaux, une par stade (15).
  *
- * Pour ajouter un animal : déposer `pet_<animal>_01.webp` … `pet_<animal>_15.webp`
- * (512×512, fond transparent) dans `res/drawable-nodpi/`, ajouter sa liste ici et,
- * si besoin, ses noms de stades dans `PetStageNames`. Les animaux absents de cette
- * table gardent leur dessin vectoriel.
+ * Images `pet_<animal>_01.webp` … `pet_<animal>_15.webp` (512×512, fond transparent)
+ * dans `res/drawable-nodpi/`. Chaque animal doit avoir ses 15 images, et ses noms de
+ * stades dans `PetStageNames`.
  */
 object PetImages {
     private val BY_PET: Map<PetType, List<Int>> = mapOf(
@@ -36,6 +35,13 @@ object PetImages {
             R.drawable.pet_dog_10, R.drawable.pet_dog_11, R.drawable.pet_dog_12,
             R.drawable.pet_dog_13, R.drawable.pet_dog_14, R.drawable.pet_dog_15,
         ),
+        PetType.PANDA to listOf(
+            R.drawable.pet_panda_01, R.drawable.pet_panda_02, R.drawable.pet_panda_03,
+            R.drawable.pet_panda_04, R.drawable.pet_panda_05, R.drawable.pet_panda_06,
+            R.drawable.pet_panda_07, R.drawable.pet_panda_08, R.drawable.pet_panda_09,
+            R.drawable.pet_panda_10, R.drawable.pet_panda_11, R.drawable.pet_panda_12,
+            R.drawable.pet_panda_13, R.drawable.pet_panda_14, R.drawable.pet_panda_15,
+        ),
         PetType.NEWT to listOf(
             R.drawable.pet_newt_01, R.drawable.pet_newt_02, R.drawable.pet_newt_03,
             R.drawable.pet_newt_04, R.drawable.pet_newt_05, R.drawable.pet_newt_06,
@@ -53,11 +59,10 @@ object PetImages {
     )
 
     init {
+        require(BY_PET.keys == PetType.entries.toSet())
         BY_PET.values.forEach { require(it.size == PetStage.COUNT) }
     }
 
-    fun has(pet: PetType): Boolean = pet in BY_PET
-
     @DrawableRes
-    fun of(pet: PetType, stage: PetStage): Int? = BY_PET[pet]?.get(stage.ordinal)
+    fun of(pet: PetType, stage: PetStage): Int = BY_PET.getValue(pet)[stage.ordinal]
 }
