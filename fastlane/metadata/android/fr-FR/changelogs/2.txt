@@ -1,0 +1,3 @@
+Nouveautés de la 1.1.0
+• Ma cagnotte : l'argent économisé défile en direct, avec 6 paliers (100 € → 50 000 €) et ce qu'ils permettent de s'offrir, la date de chaque palier et une célébration à chaque palier franchi
+• Bouton « J'ai besoin d'une phrase » sur l'accueil : une phrase de motivation et la respiration guidée, à tout moment

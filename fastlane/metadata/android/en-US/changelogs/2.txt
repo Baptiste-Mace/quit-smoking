@@ -1,0 +1,3 @@
+What's new in 1.1.0
+• My savings: money saved counts up live, with 6 milestones (€100 → €50,000) and what they could buy, the date of each milestone and a celebration each time one is reached
+• "I need a phrase" button on the home screen: a motivational phrase with guided breathing, any time
