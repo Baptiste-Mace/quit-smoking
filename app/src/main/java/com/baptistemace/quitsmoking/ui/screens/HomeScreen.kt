@@ -11,16 +11,20 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -36,14 +40,30 @@ import com.baptistemace.quitsmoking.domain.PetStage
 import com.baptistemace.quitsmoking.domain.PetStageNames
 import com.baptistemace.quitsmoking.domain.Profile
 import com.baptistemace.quitsmoking.domain.QuitCalculator
+import com.baptistemace.quitsmoking.domain.Savings
 import com.baptistemace.quitsmoking.ui.theme.Nature
 
+/** Actions de l'accueil : phrase à la demande et paliers de la cagnotte déjà fêtés. */
+class HomeActions(
+    val onRequestPhrase: () -> Unit,
+    /** `null` tant que la valeur persistée n'est pas chargée. */
+    val celebratedSavings: Int?,
+    val onCelebratedSavings: (Int) -> Unit,
+)
+
 @Composable
-fun HomeScreen(profile: Profile, now: Long, onRelapse: () -> Unit) {
+fun HomeScreen(profile: Profile, now: Long, onRelapse: () -> Unit, actions: HomeActions) {
     val stats = QuitCalculator.stats(profile, now)
     val parts = DurationParts.of(stats.elapsedMillis)
     val growth = PetGrowth.progress(stats.elapsedMillis)
     var confirmRelapse by remember { mutableStateOf(false) }
+    var showSavings by rememberSaveable { mutableStateOf(false) }
+    val reachedSavings = Savings.reachedCount(stats.moneySaved)
+    val celebrated = actions.celebratedSavings
+    LaunchedEffect(reachedSavings, celebrated) {
+        // Après un « J'ai craqué » ou une baisse du prix, on ne refête pas d'anciens paliers.
+        if (celebrated != null && reachedSavings < celebrated) actions.onCelebratedSavings(reachedSavings)
+    }
 
     Column(
         Modifier
@@ -64,6 +84,20 @@ fun HomeScreen(profile: Profile, now: Long, onRelapse: () -> Unit) {
                     color = Color.White.copy(alpha = 0.85f),
                     fontSize = 13.sp,
                 )
+                Surface(
+                    onClick = actions.onRequestPhrase,
+                    shape = RoundedCornerShape(50),
+                    color = Color.White.copy(alpha = 0.2f),
+                    contentColor = Color.White,
+                    modifier = Modifier.padding(top = 14.dp),
+                ) {
+                    Text(
+                        "🌿 J'ai besoin d'une phrase",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    )
+                }
             }
         }
         Column(
@@ -88,27 +122,23 @@ fun HomeScreen(profile: Profile, now: Long, onRelapse: () -> Unit) {
 
             Spacer(Modifier.height(6.dp))
             val packs = if (profile.cigarettesPerPack > 0) stats.cigarettesAvoided / profile.cigarettesPerPack else 0.0
+            SavingsCard(profile, stats.moneySaved, packs, onClick = { showSavings = true })
+            Spacer(Modifier.height(12.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                StatCard(
-                    "Argent économisé", Formatters.money(stats.moneySaved),
-                    "${Formatters.decimal(packs)} paquets non achetés", Modifier.weight(1f),
-                )
                 StatCard(
                     "Cigarettes évitées", Formatters.integer(stats.cigarettesAvoided),
                     "${profile.cigarettesPerDay} par jour avant", Modifier.weight(1f),
                 )
-            }
-            Spacer(Modifier.height(12.dp))
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 StatCard(
                     "Vie gagnée", Formatters.lifeGained(stats.lifeGainedMinutes),
                     "≈ 20 min par cigarette", Modifier.weight(1f),
                 )
-                StatCard(
-                    "CO₂ évités", Formatters.co2(stats.co2Grams),
-                    "+ ${Formatters.water(stats.waterLiters)} d'eau préservés", Modifier.weight(1f),
-                )
             }
+            Spacer(Modifier.height(12.dp))
+            StatCard(
+                "CO₂ évités", Formatters.co2(stats.co2Grams),
+                "+ ${Formatters.water(stats.waterLiters)} d'eau préservés",
+            )
 
             Spacer(Modifier.height(20.dp))
             OutlinedButton(
@@ -124,6 +154,22 @@ fun HomeScreen(profile: Profile, now: Long, onRelapse: () -> Unit) {
                 modifier = Modifier.padding(top = 16.dp, start = 8.dp, end = 8.dp),
             )
         }
+    }
+
+    if (showSavings) {
+        SavingsScreen(profile, stats.moneySaved, onDismiss = { showSavings = false })
+    }
+
+    if (celebrated != null && reachedSavings > celebrated) {
+        val markCelebrated = { actions.onCelebratedSavings(reachedSavings) }
+        SavingsCelebration(
+            Savings.milestones[reachedSavings - 1],
+            onOpen = {
+                markCelebrated()
+                showSavings = true
+            },
+            onDismiss = markCelebrated,
+        )
     }
 
     if (confirmRelapse) {

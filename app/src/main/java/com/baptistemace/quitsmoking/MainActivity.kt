@@ -20,12 +20,16 @@ class MainActivity : ComponentActivity() {
                 val launchDecided by viewModel.launchDecided.collectAsState()
                 val launchPhrase by viewModel.launchPhrase.collectAsState()
                 val showLaunchPhrases by viewModel.showLaunchPhrases.collectAsState()
+                val celebratedSavings by viewModel.celebratedSavings.collectAsState()
                 AppRoot(
                     state = state,
                     launchDecided = launchDecided,
                     launchPhrase = launchPhrase,
                     showLaunchPhrases = showLaunchPhrases,
                     onDismissPhrase = viewModel::dismissLaunchPhrase,
+                    onRequestPhrase = viewModel::requestPhrase,
+                    celebratedSavings = celebratedSavings,
+                    onCelebratedSavings = viewModel::setCelebratedSavings,
                     onShowLaunchPhrasesChange = viewModel::setShowLaunchPhrases,
                     onSave = viewModel::save,
                     onRelapse = viewModel::relapse,

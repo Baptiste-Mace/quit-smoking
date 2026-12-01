@@ -30,12 +30,20 @@ class ProfileRepository(private val context: Context) {
         val PET_NAME = stringPreferencesKey("pet_name")
         val SHOW_PHRASES = booleanPreferencesKey("show_launch_phrases")
         val RECENT_PHRASES = stringPreferencesKey("recent_phrases")
+        val CELEBRATED_SAVINGS = intPreferencesKey("celebrated_savings_milestones")
     }
 
     val showLaunchPhrases: Flow<Boolean> = context.dataStore.data.map { it[Keys.SHOW_PHRASES] ?: true }
 
     suspend fun setShowLaunchPhrases(enabled: Boolean) {
         context.dataStore.edit { it[Keys.SHOW_PHRASES] = enabled }
+    }
+
+    /** Nombre de paliers de la cagnotte déjà fêtés. */
+    val celebratedSavings: Flow<Int> = context.dataStore.data.map { it[Keys.CELEBRATED_SAVINGS] ?: 0 }
+
+    suspend fun setCelebratedSavings(count: Int) {
+        context.dataStore.edit { it[Keys.CELEBRATED_SAVINGS] = count }
     }
 
     /** Tire une phrase en évitant les dernières affichées, et mémorise le tirage. */
@@ -74,7 +82,10 @@ class ProfileRepository(private val context: Context) {
     }
 
     suspend fun resetQuitDate(nowMillis: Long) {
-        context.dataStore.edit { it[Keys.QUIT_MILLIS] = nowMillis }
+        context.dataStore.edit {
+            it[Keys.QUIT_MILLIS] = nowMillis
+            it[Keys.CELEBRATED_SAVINGS] = 0
+        }
     }
 
     suspend fun clear() {

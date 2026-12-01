@@ -31,6 +31,10 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val showLaunchPhrases: StateFlow<Boolean> = repository.showLaunchPhrases
         .stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
+    /** `null` tant que la valeur n'est pas lue (évite une fausse célébration au démarrage). */
+    val celebratedSavings: StateFlow<Int?> = repository.celebratedSavings
+        .stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
     private val _launchPhrase = MutableStateFlow<String?>(null)
 
     /** Phrase du jour à afficher en plein écran, `null` une fois fermée. */
@@ -50,6 +54,16 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
             }
             _launchDecided.value = true
         }
+    }
+
+    /** Phrase à la demande, même si les phrases au lancement sont désactivées. */
+    fun requestPhrase() {
+        if (phrases.isEmpty()) return
+        viewModelScope.launch { _launchPhrase.value = phrases[repository.nextPhraseIndex(phrases.size)] }
+    }
+
+    fun setCelebratedSavings(count: Int) {
+        viewModelScope.launch { repository.setCelebratedSavings(count) }
     }
 
     fun dismissLaunchPhrase() {

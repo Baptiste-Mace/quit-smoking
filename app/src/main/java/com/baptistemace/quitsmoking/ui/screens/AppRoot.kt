@@ -42,6 +42,9 @@ fun AppRoot(
     launchPhrase: String?,
     showLaunchPhrases: Boolean,
     onDismissPhrase: () -> Unit,
+    onRequestPhrase: () -> Unit,
+    celebratedSavings: Int?,
+    onCelebratedSavings: (Int) -> Unit,
     onShowLaunchPhrasesChange: (Boolean) -> Unit,
     onSave: (Profile) -> Unit,
     onRelapse: () -> Unit,
@@ -56,6 +59,7 @@ fun AppRoot(
                 MotivationSplash(state.profile, System.currentTimeMillis(), launchPhrase, onDismissPhrase)
             else -> MainScaffold(
                 state.profile, showLaunchPhrases, onShowLaunchPhrasesChange, onSave, onRelapse, onResetAll,
+                HomeActions(onRequestPhrase, celebratedSavings, onCelebratedSavings),
             )
         }
     }
@@ -69,6 +73,7 @@ private fun MainScaffold(
     onSave: (Profile) -> Unit,
     onRelapse: () -> Unit,
     onResetAll: () -> Unit,
+    homeActions: HomeActions,
 ) {
     var tab by rememberSaveable { mutableIntStateOf(Tab.HOME.ordinal) }
     val now by produceState(System.currentTimeMillis()) {
@@ -99,7 +104,7 @@ private fun MainScaffold(
     ) { padding ->
         Box(Modifier.padding(padding)) {
             when (Tab.entries[tab]) {
-                Tab.HOME -> HomeScreen(profile, now, onRelapse)
+                Tab.HOME -> HomeScreen(profile, now, onRelapse, homeActions)
                 Tab.BENEFITS -> BenefitsScreen(profile, now)
                 Tab.PET -> PetScreen(profile, now)
                 Tab.SETTINGS -> SettingsScreen(
