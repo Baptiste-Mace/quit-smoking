@@ -27,7 +27,7 @@ To start again from zero, without guilt.
 <ul>
 <li>No permissions, not even Internet access</li>
 <li>All data stays on your phone</li>
-<li>Open source, MIT licence</li>
+<li>Source available, non-commercial use only (PolyForm Noncommercial 1.0.0 licence)</li>
 </ul>
 
 Sources: UCL 2024 study (life gained), WHO "Tobacco: poisoning our planet" 2022 (CO₂, water), WHO and Tabac Info Service (benefits). Values are indicative and are not medical advice.

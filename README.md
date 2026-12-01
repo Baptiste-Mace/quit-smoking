@@ -54,4 +54,4 @@ La CI GitHub Actions (`.github/workflows/android.yml`) lance tests, lint et buil
 
 ## Licence
 
-MIT — voir [LICENSE](LICENSE).
+Code source disponible, usage non commercial uniquement ([PolyForm Noncommercial 1.0.0](LICENSE)). Les versions 1.0.0 et 1.1.0 restent sous licence MIT.

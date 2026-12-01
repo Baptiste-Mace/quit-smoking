@@ -25,7 +25,7 @@ Pour repartir de zéro sans culpabiliser.
 <ul>
 <li>Aucune permission, pas même l'accès à Internet</li>
 <li>Toutes les données restent sur ton téléphone</li>
-<li>Code source ouvert, licence MIT</li>
+<li>Code source disponible, usage non commercial uniquement (licence PolyForm Noncommercial 1.0.0)</li>
 </ul>
 
 Sources : étude UCL 2024 (vie gagnée), OMS « Tobacco: poisoning our planet » 2022 (CO₂, eau), OMS et Tabac Info Service (bienfaits). Les valeurs sont indicatives et ne remplacent pas un avis médical. Besoin d'aide ? Tabac Info Service : 39 89.
